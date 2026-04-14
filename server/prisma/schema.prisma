@@ -1,0 +1,35 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"  //Prisma generates JavaScript code you can use in your Node.js backend.
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id       String  @id @default(uuid())
+  username String  @unique
+  email    String  @unique
+  password String
+  bio      String?
+  avatar   String?
+  links    Link[]
+
+}
+
+model Link{
+  id         String   @id @default(uuid())
+  userid     String    // id in user table 
+  user       User @relation(fields:[userid],references:[id])
+  title      String
+  url        String
+  order      Int
+  icon       String
+
+}
