@@ -1,22 +1,22 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import Logo from "../assets/logo.svg";
-import { useNavigate } from "react-router-dom";
 
 type FormData = {
   email: string;
   password: string;
 };
-export default function Login() {
-    const [showPassword, setShowPassword] = useState(false);
-    const navigate = useNavigate();
-    const API_URL = import.meta.env.REACT_BACKEND_URL;
-    const [form, setForm] = useState<FormData>({
-      email: "",
-      password: "",
-    });
 
- const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+export default function Login() {
+  const [showPassword, setShowPassword] = useState(false);
+  const navigate = useNavigate();
+  const API_URL = import.meta.env.VITE_BACKEND_URL;
+  const [form, setForm] = useState<FormData>({
+    email: "",
+    password: "",
+  });
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     if (name in form) {
       setForm((prev) => ({
@@ -35,9 +35,24 @@ export default function Login() {
         },
         body: JSON.stringify(form),
       });
-      if (!result.ok) throw new Error("login failed");
-      navigate('/dashboard')
-      const data = await result.json();
+
+      const text = await result.text();
+
+      if (!result.ok) {
+        throw new Error(text || "Login failed");
+      }
+
+      const data = text ? JSON.parse(text) : null;
+
+      if (data?.token) {
+        localStorage.setItem("token", data.token);
+      }
+
+      if (data?.user) {
+        localStorage.setItem("user", JSON.stringify(data.user));
+      }
+
+      navigate("/dashboard");
       console.log(data);
     } catch (error) {
       console.log(error);
@@ -46,7 +61,7 @@ export default function Login() {
 
   return (
     <div className="min-h-screen bg-white flex">
-  
+ 
       {/* Left panel */}
       <div className="hidden lg:flex flex-col justify-between flex-1 bg-[#6B3FA0] p-12 overflow-hidden relative">
         <div className="absolute w-72 h-72 rounded-full bg-[#afff3f] opacity-60 -top-20 -right-10 blur-3xl" />
@@ -54,18 +69,18 @@ export default function Login() {
         <img src={Logo} alt="text VYNE" className="w-20 h-20" />
 
         <div className="relative z-10">
-          <h2 className="text-6xl font-black  font-geist text-white leading-tight tracking-wide mb-4">
+          <h2 className="text-6xl font-black font-geist text-white leading-tight tracking-wide mb-4">
             Welcome
             <br />
             back. <span className="text-[#C5F135]">✦</span>
           </h2>
 
           <div className="hero-sub mt-6 flex items-center gap-3 max-w-lg">
-            <span className="text-white/60 text-6xl font-extralight  font-geist leading-none mt-1">{`{`}</span>
-            <p className="text-white/40 text-sm  md:text-lg font-geist">
+            <span className="text-white/60 text-6xl font-extralight font-geist leading-none mt-1">{`{`}</span>
+            <p className="text-white/40 text-sm md:text-lg font-geist">
               Sign in to manage your Vyne page and keep your links up to date.
             </p>
-            <span className="text-white/60 text-6xl font-extralight  font-geist leading-none mt-1">{`}`}</span>
+            <span className="text-white/60 text-6xl font-extralight font-geist leading-none mt-1">{`}`}</span>
           </div>
         </div>
 

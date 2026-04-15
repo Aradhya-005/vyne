@@ -1,7 +1,6 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import Logo from "../assets/logo.svg";
-import { useNavigate } from "react-router-dom";
 
 type FormData = {
   username: string;
@@ -11,14 +10,15 @@ type FormData = {
 
 export default function SignUp() {
   const [showPassword, setShowPassword] = useState(false);
-  const navigate = useNavigate()
-  const API_URL = import.meta.env.REACT_BACKEND_URL;
+  const navigate = useNavigate();
+  const API_URL = import.meta.env.VITE_BACKEND_URL;
 
   const [form, setForm] = useState<FormData>({
     username: "",
     email: "",
     password: "",
   });
+
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     if (name in form) {
@@ -28,8 +28,10 @@ export default function SignUp() {
       }));
     }
   };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
     try {
       const result = await fetch(`${API_URL}/api/auth/signup`, {
         method: "POST",
@@ -38,13 +40,24 @@ export default function SignUp() {
         },
         body: JSON.stringify(form),
       });
-      if (!result.ok) throw new Error("Signup failed");
 
-      const data = await result.json();
-      localStorage.setItem('token', data.token)
-      localStorage.setItem('user', JSON.stringify(data.user))
-      navigate('/dashboard')
+      const text = await result.text();
 
+      if (!result.ok) {
+        throw new Error(text || "Signup failed");
+      }
+
+      const data = text ? JSON.parse(text) : null;
+
+      if (data?.token) {
+        localStorage.setItem("token", data.token);
+      }
+
+      if (data?.user) {
+        localStorage.setItem("user", JSON.stringify(data.user));
+      }
+
+      navigate("/dashboard");
       console.log(data);
     } catch (error) {
       console.log(error);
@@ -67,12 +80,12 @@ export default function SignUp() {
             <span className="text-[#C5F135]">Your world.</span>
           </h2>
           <div className="hero-sub mt-6 flex items-center gap-3 max-w-xl">
-            <span className="text-white/60 text-6xl font-extralight  font-geist leading-none mt-1">{`{`}</span>
+            <span className="text-white/60 text-6xl font-extralight font-geist leading-none mt-1">{`{`}</span>
             <p className="text-white/40 text-sm align-middle md:text-lg leading-relaxed font-geist">
               Create your Vyne page and share everything you are — in one simple
               link.
             </p>
-            <span className="text-white/60 text-6xl font-extralight  font-geist leading-none mt-1">{`}`}</span>
+            <span className="text-white/60 text-6xl font-extralight font-geist leading-none mt-1">{`}`}</span>
           </div>
         </div>
 
@@ -80,7 +93,7 @@ export default function SignUp() {
       </div>
 
       {/* Right panel */}
-      <div className="flex-1 flex items-center justify-center px-6 py-12  lg:w-full">
+      <div className="flex-1 flex items-center justify-center px-6 py-12 lg:w-full">
         <div className="w-full max-w-sm">
           <Link
             to="/"
@@ -89,7 +102,7 @@ export default function SignUp() {
             Vyne
           </Link>
 
-          <h1 className="text-3xl font-black text-gray-900 mb-1 ">
+          <h1 className="text-3xl font-black text-gray-900 mb-1">
             Create your page
           </h1>
           <p className="text-sm text-gray-400 mb-8 font-geist">

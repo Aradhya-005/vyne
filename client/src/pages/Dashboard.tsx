@@ -17,8 +17,7 @@ export default function Dashboard() {
   const [bio, setBio] = useState("");
   const [avatar, setAvatar] = useState("");
   const [isAdding, setIsAdding] = useState(false);
-  const API_URL = import.meta.env.REACT_BACKEND_URL;
-
+  const API_URL = import.meta.env.VITE_BACKEND_URL;
   const user = JSON.parse(localStorage.getItem("user") ?? "{}");
   
   //get user data

@@ -18,8 +18,7 @@ interface ProfileData {
 export default function Profile() {
   const { username } = useParams();
   const [profile, setProfile] = useState<ProfileData | null>(null);
-  const API_URL = import.meta.env.REACT_BACKEND_URL;
-
+  const API_URL = import.meta.env.VITE_BACKEND_URL;
 
   useEffect(() => {
     const fetchProfile = async () => {
