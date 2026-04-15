@@ -10,6 +10,7 @@ type FormData = {
 export default function Login() {
     const [showPassword, setShowPassword] = useState(false);
     const navigate = useNavigate();
+    const API_URL = import.meta.env.REACT_BACKEND_URL;
     const [form, setForm] = useState<FormData>({
       email: "",
       password: "",
@@ -27,7 +28,7 @@ export default function Login() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      const result = await fetch("http://localhost:5000/api/auth/login", {
+      const result = await fetch(`${API_URL}/api/auth/login`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

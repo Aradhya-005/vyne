@@ -17,7 +17,8 @@ export default function Dashboard() {
   const [bio, setBio] = useState("");
   const [avatar, setAvatar] = useState("");
   const [isAdding, setIsAdding] = useState(false);
-  
+  const API_URL = import.meta.env.REACT_BACKEND_URL;
+
   const user = JSON.parse(localStorage.getItem("user") ?? "{}");
   
   //get user data
@@ -27,7 +28,7 @@ export default function Dashboard() {
 
     const fetchData = async () => {
       const res = await fetch(
-        `http://localhost:5000/api/user/${user.username}`,
+        `${API_URL}/api/user/${user.username}`,
         {
           method: "GET",
           headers: {
@@ -84,7 +85,7 @@ export default function Dashboard() {
       order,
     }));
 
-    const res = await fetch("http://localhost:5000/api/user/profile", {
+    const res = await fetch(`${API_URL}/api/user/profile`, {
       method: "PATCH",
       headers: {
         "Content-Type": "application/json",

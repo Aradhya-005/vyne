@@ -18,11 +18,13 @@ interface ProfileData {
 export default function Profile() {
   const { username } = useParams();
   const [profile, setProfile] = useState<ProfileData | null>(null);
+  const API_URL = import.meta.env.REACT_BACKEND_URL;
+
 
   useEffect(() => {
     const fetchProfile = async () => {
       try {
-        const res = await fetch(`http://localhost:5000/api/user/${username}`);
+        const res = await fetch(`${API_URL}/api/user/${username}`);
         const data = await res.json();
 
         if (res.ok) {
