@@ -8,6 +8,7 @@ type FormData = {
   email: string;
   password: string;
 };
+
 export default function SignUp() {
   const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate()
@@ -27,7 +28,6 @@ export default function SignUp() {
   };
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // TODO: connect to backend
     try {
       const result = await fetch("http://localhost:5000/api/auth/signup", {
         method: "POST",
@@ -37,8 +37,12 @@ export default function SignUp() {
         body: JSON.stringify(form),
       });
       if (!result.ok) throw new Error("Signup failed");
-      navigate('/dashboard')
+
       const data = await result.json();
+      localStorage.setItem('token', data.token)
+      localStorage.setItem('user', JSON.stringify(data.user))
+      navigate('/dashboard')
+
       console.log(data);
     } catch (error) {
       console.log(error);

@@ -4,12 +4,32 @@ import { gsap } from "gsap";
 import circular from "../assets/circular_ring.svg";
 import HeroBottom from "../assets/hero-right-bottom.png";
 import Logo from "../assets/logo.svg";
+import Navbar from "../components/Navbar";
 
 export default function Landing() {
   const circularRef = useRef<HTMLImageElement>(null);
 
+  const howItWorks = [
+                {
+                  n: "01",
+                  title: "Claim your username",
+                  desc: "Sign up free and grab your unique Vyne link — like vyne.com/you. Takes 30 seconds.",
+                },
+                {
+                  n: "02",
+                  title: "Add your links",
+                  desc: "Add all your important links — socials, portfolio, store, anything you want the world to see.",
+                },
+                {
+                  n: "03",
+                  title: "Share everywhere",
+                  desc: "Drop your Vyne in your Instagram bio, TikTok, Twitter — one link, endless reach.",
+                },
+              ]
+
   useEffect(() => {
     const ctx = gsap.context(() => {
+
       // Rotate circular ring continuously
       gsap.to(circularRef.current, {
         rotation: 360,
@@ -72,10 +92,12 @@ export default function Landing() {
     return () => ctx.revert();
   }, []);
 
+
   return (
     <>
       <div className="min-h-screen bg-[#6B3FA0] font-sans overflow-x-hidden">
-        {/* Hero */}
+        <Navbar/>
+        {/* Hero  Section */}
         <section className="relative top-15 flex flex-col justify-center  px-6 md:px-30 pt-25 pb-40 overflow-hidden">
           {/* Hero bottom icon */}
           <img
@@ -127,7 +149,7 @@ export default function Landing() {
         </section>
 
         {/* How it works */}
-        <section className="px-6 md:px-16 py-20 bg-[#1a1a1a]">
+        <section id="how-it-works" className="px-6 md:px-16 py-20 bg-[#1a1a1a]">
           <div className="max-w-4xl mx-auto">
             <div className="flex items-center gap-3 mb-10">
               <span className="text-white/20 text-5xl font-extralight font-geist leading-none">{`{`}</span>
@@ -146,25 +168,9 @@ export default function Landing() {
               No design skills needed. Just sign up, add your links, and share.
             </p>
 
-            {/*how it works -  Steps  */}
+            {/*how it works*/}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-white/5 rounded-2xl overflow-hidden border border-white/5">
-              {[
-                {
-                  n: "01",
-                  title: "Claim your username",
-                  desc: "Sign up free and grab your unique Vyne link — like vyne.com/you. Takes 30 seconds.",
-                },
-                {
-                  n: "02",
-                  title: "Add your links",
-                  desc: "Add all your important links — socials, portfolio, store, anything you want the world to see.",
-                },
-                {
-                  n: "03",
-                  title: "Share everywhere",
-                  desc: "Drop your Vyne in your Instagram bio, TikTok, Twitter — one link, endless reach.",
-                },
-              ].map((step, i) => (
+              {howItWorks.map((step, i) => (
                 <div
                   key={step.n}
                   className="group relative flex flex-col justify-between p-8 bg-[#111111] hover:bg-[#161616] transition-colors duration-300"

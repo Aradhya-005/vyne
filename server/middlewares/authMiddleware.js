@@ -1,6 +1,6 @@
 import jwt from 'jsonwebtoken'
 
-//next tells express that this is valid req , pass it to next func
+//next param tells express that this is valid req , pass it to next func
 const authMiddleware = (req, res, next) => {
   const authHeader = req.headers.authorization
 

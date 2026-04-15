@@ -24,7 +24,7 @@ export const getProfile = async (req, res) => {
   }
 };
 
-export const saveLinks = async (req, res) => {
+export const updateProfile = async (req, res) => {
   try {
     const { links, bio, avatar } = req.body;
     const user = await prisma.user.update({
@@ -75,6 +75,24 @@ export const deleteUser = async (req, res) => {
     console.log(error);
     res.status(500).json({
       message: "Something went wrong"
+    });
+  }
+};
+
+export const getAllUsers = async (req, res) => {
+  try {
+    const users = await prisma.user.findMany({
+      include: { links: true },
+    });
+
+    res.status(200).json({
+      message: "Users fetched successfully",
+      users,
+    });
+  } catch (error) {
+    console.log(error);
+    res.status(500).json({
+      message: "Something went wrong",
     });
   }
 };

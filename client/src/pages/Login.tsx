@@ -26,7 +26,6 @@ export default function Login() {
   };
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // TODO: connect to backend
     try {
       const result = await fetch("http://localhost:5000/api/auth/login", {
         method: "POST",
@@ -46,6 +45,7 @@ export default function Login() {
 
   return (
     <div className="min-h-screen bg-white flex">
+  
       {/* Left panel */}
       <div className="hidden lg:flex flex-col justify-between flex-1 bg-[#6B3FA0] p-12 overflow-hidden relative">
         <div className="absolute w-72 h-72 rounded-full bg-[#afff3f] opacity-60 -top-20 -right-10 blur-3xl" />
@@ -74,13 +74,6 @@ export default function Login() {
       {/* Right panel - form */}
       <div className="flex-1 flex items-center justify-center px-6 py-12">
         <div className="w-full max-w-sm">
-          {/* Mobile logo */}
-          <Link
-            to="/"
-            className="block lg:hidden text-xl font-black text-[#6B3FA0] mb-8"
-          >
-            Vyne
-          </Link>
 
           <h1 className="text-3xl font-black text-gray-900 tracking-tight mb-1">
             Sign in

@@ -6,8 +6,10 @@
   font-weight: 100 900;
   font-display: swap;
 }
+
+html {
+  scroll-behavior: smooth;
+}
 @theme {
   --font-geist:'Geist', sans-serif;
-  --font-sans: 'DM Sans', sans-serif;
-  --font-serif: 'DM Serif Display', serif;
 }
